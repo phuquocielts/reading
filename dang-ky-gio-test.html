@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng ký lịch sửa bài Writing & thi thử Speaking · PoPoDoo English & IELTS</title>
+<style>
+  :root{
+    --navy:#1f2a5a; --blue:#2f6fed; --green:#16a34a; --green-bg:#e9f9ef;
+    --grey:#9aa3b2; --grey-bg:#f1f3f7; --red:#dc2626; --amber:#f59e0b;
+    --card:#ffffff; --bg:#f5f7fc; --text:#1c2333; --muted:#5b6476;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:22px 16px 26px;text-align:center}
+  header .brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  header h1{margin:6px 0 4px;font-size:24px}
+  header p{margin:0;font-size:14px;opacity:.9}
+  main{max-width:880px;margin:-14px auto 0;padding:0 12px 30px}
+  .note{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(20,30,60,.06);font-size:14px;color:var(--muted)}
+  .note b{color:var(--text)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+  .status{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:right;min-height:18px}
+  .status.err{color:var(--red)}
+  .days{display:grid;gap:14px;margin-top:6px}
+  .day{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+  .day-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+  .day-head h2{margin:0;font-size:18px;color:var(--navy)}
+  .day-head .count{font-size:13px;color:var(--muted)}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+  .slot{border:2px solid var(--green);background:var(--green-bg);color:#0f5132;border-radius:10px;padding:10px 6px;font-size:15px;font-weight:600;cursor:pointer;text-align:center;transition:transform .08s,box-shadow .15s}
+  .slot small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+  .slot .who{display:block;font-size:13px;font-weight:600;margin-top:3px;line-height:1.25;word-break:break-word}
+  .slot:hover{box-shadow:0 3px 10px rgba(22,163,74,.25);transform:translateY(-1px)}
+  .slot.taken,.slot.past{border-color:#d7dbe4;background:var(--grey-bg);color:var(--grey);cursor:not-allowed;box-shadow:none;transform:none}
+  .slot.mine{border-color:var(--blue);background:#e8f0ff;color:var(--navy);cursor:default}
+  .day.closed h2{color:var(--grey)}
+  footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 12px 30px}
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(15,20,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 6px;color:var(--navy)}
+  .modal .pick{background:#eef3ff;border-radius:10px;padding:10px 12px;margin:10px 0 14px;font-weight:600;color:var(--navy)}
+  .modal label{font-size:14px;font-weight:600}
+  .modal input{width:100%;margin-top:6px;padding:11px 12px;font-size:16px;border:1.5px solid #cfd5e2;border-radius:10px;outline:none}
+  .modal input:focus{border-color:var(--blue)}
+  .modal .msg{min-height:20px;font-size:14px;margin-top:8px;color:var(--red)}
+  .btns{display:flex;gap:10px;margin-top:10px}
+  .btn{flex:1;padding:11px;border-radius:10px;border:none;font-size:15px;font-weight:600;cursor:pointer}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:var(--grey-bg);color:var(--text)}
+  .done{text-align:center}
+  .done .big{font-size:44px}
+  .demo{background:#fff7e6;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">PoPoDoo English &amp; IELTS</div>
+  <h1>Đăng ký lịch sửa bài Writing &amp; thi thử Speaking</h1>
+</header>
+
+<main>
+  <div class="note">
+    <b>Cách đăng ký:</b> chọn một ô giờ còn trống (màu xanh), nhập họ tên, bấm <b>Xác nhận</b>.
+    Ô đã có người đăng ký sẽ chuyển sang màu xám – em vui lòng chọn giờ khác.
+    <div class="legend">
+      <span><i class="dot" style="background:var(--green-bg);border:2px solid var(--green)"></i>Còn trống</span>
+      <span><i class="dot" style="background:var(--grey-bg);border:2px solid #d7dbe4"></i>Đã có người / đã qua</span>
+      <span><i class="dot" style="background:#e8f0ff;border:2px solid var(--blue)"></i>Giờ em đã đăng ký</span>
+    </div>
+    <div class="demo" id="demoNote">⚠️ Chế độ thử (chưa gắn Google Sheet): dữ liệu chỉ lưu trên máy này. Dán link Apps Script vào <code>SCRIPT_URL</code> để dùng thật.</div>
+  </div>
+
+  <div class="status" id="status">Đang tải danh sách giờ…</div>
+  <div class="days" id="days"></div>
+</main>
+
+<footer>Nguyễn Duy Nhất - 0932067877 · 65 Lý Thường Kiệt, Dương Đông, Phú Quốc, An Giang</footer>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+/* ===================== CẤU HÌNH ===================== */
+// Dán link Web App của Google Apps Script vào đây (kết thúc bằng /exec).
+// Để trống = chế độ thử, dữ liệu chỉ lưu trên trình duyệt.
+const SCRIPT_URL = "";
+
+// Các ngày test (năm-tháng-ngày) – phải khớp với DATES trong Code.gs
+const DATES = ["2026-12-22","2026-12-25","2026-12-28","2026-12-29","2027-01-04","2027-01-05","2027-01-08"];
+// Khung giờ: từ 15:00 đến 18:00, mỗi 30 phút
+const START = "15:00", END = "18:00", STEP = 30;
+// true = hiện tên học sinh trên mọi ô đã đăng ký; false = chỉ hiện tên trên ô của chính em đó
+const SHOW_ALL_NAMES = true;
+/* ==================================================== */
+
+const WEEKDAYS = ["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+const DEMO = !SCRIPT_URL;
+const MY_KEY = "popodoo_ws_mybooking_v2";
+const DEMO_KEY = "popodoo_ws_demo_v2";
+let booked = new Map(); // slot -> họ tên
+
+function toMin(t){const [h,m]=t.split(":").map(Number);return h*60+m}
+function toTime(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function slotTimes(){const a=[];for(let t=toMin(START);t+STEP<=toMin(END);t+=STEP)a.push(toTime(t));return a}
+function dmy(iso){const [y,m,d]=iso.split("-");return `${d}/${m}/${y}`}
+function weekday(iso){const [y,m,d]=iso.split("-").map(Number);return WEEKDAYS[new Date(y,m-1,d).getDay()]}
+function isPast(iso,time){const [y,m,d]=iso.split("-").map(Number);const [h,mi]=time.split(":").map(Number);return new Date(y,m-1,d,h,mi)<=new Date()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function myBooking(){try{return JSON.parse(localStorage.getItem(MY_KEY)||"null")}catch(e){return null}}
+function setMyBooking(v){try{localStorage.setItem(MY_KEY,JSON.stringify(v))}catch(e){}}
+
+/* ---------- Kết nối dữ liệu ---------- */
+async function apiList(){
+  if(DEMO){try{return JSON.parse(localStorage.getItem(DEMO_KEY)||"[]")}catch(e){return[]}} // [{slot,name}]
+  const r=await fetch(SCRIPT_URL+"?action=list&t="+Date.now());
+  const j=await r.json(); if(!j.ok) throw new Error(j.message||"Lỗi tải dữ liệu");
+  return j.booked;
+}
+async function apiBook(slot,name){
+  if(DEMO){
+    const list=await apiList();
+    if(list.some(x=>x.slot===slot)) return {ok:false,code:"TAKEN"};
+    list.push({slot,name}); localStorage.setItem(DEMO_KEY,JSON.stringify(list));
+    return {ok:true};
+  }
+  const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({slot,name})});
+  return r.json();
+}
+
+/* ---------- Hiển thị ---------- */
+function render(){
+  const mine=myBooking(), times=slotTimes();
+  document.getElementById("days").innerHTML=DATES.map(iso=>{
+    let free=0;
+    const btns=times.map(t=>{
+      const key=iso+"|"+t, end=toTime(toMin(t)+STEP);
+      if(mine && mine.slot===key) return `<div class="slot mine">${t}<span class="who">${esc(mine.name)} ✓</span></div>`;
+      if(booked.has(key)){
+        const who=booked.get(key);
+        return `<div class="slot taken">${t}${SHOW_ALL_NAMES && who?`<span class="who">${esc(who)}</span>`:`<small>Đã có người</small>`}</div>`;
+      }
+      if(isPast(iso,t)) return `<div class="slot past">${t}<small>Đã qua</small></div>`;
+      free++;
+      return `<button class="slot" data-slot="${key}">${t}<small>đến ${end}</small></button>`;
+    }).join("");
+    return `<section class="day ${free?"":"closed"}">
+      <div class="day-head"><h2>${weekday(iso)}, ${dmy(iso)}</h2></div>
+      <div class="slots">${btns}</div></section>`;
+  }).join("");
+  document.querySelectorAll("button.slot").forEach(b=>b.onclick=()=>openForm(b.dataset.slot));
+}
+
+async function load(quiet){
+  const st=document.getElementById("status");
+  if(!quiet){st.className="status";st.textContent="Đang tải danh sách giờ…";}
+  try{
+    booked=new Map((await apiList()).map(x=>typeof x==="string"?[x,""]:[x.slot,x.name||""]));
+    const mine=myBooking(); if(mine && !booked.has(mine.slot)) setMyBooking(null); // giáo viên đã huỷ
+    render();
+    st.className="status";
+    st.textContent="Cập nhật lúc "+new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){
+    st.className="status err"; st.textContent="Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.";
+  }
+}
+
+/* ---------- Form đăng ký ---------- */
+const overlay=document.getElementById("overlay"), modal=document.getElementById("modal");
+function close(){overlay.classList.remove("show")}
+overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
+
+function label(slot){const [iso,t]=slot.split("|");return `${weekday(iso)}, ${dmy(iso)} · ${t} – ${toTime(toMin(t)+STEP)}`}
+
+function openForm(slot){
+  const mine=myBooking();
+  modal.innerHTML=`
+    <h3>Xác nhận đăng ký</h3>
+    <div class="pick">🕒 ${label(slot)}</div>
+    ${mine?`<div class="msg" style="color:#92400e">Máy này đã đăng ký giờ ${label(mine.slot)}. Nếu muốn đổi giờ, em liên hệ thầy.</div>`:""}
+    <label for="name">Họ và tên học sinh</label>
+    <input id="name" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60">
+    <div class="msg" id="msg"></div>
+    <div class="btns"><button class="btn ghost" id="cancel">Huỷ</button><button class="btn primary" id="ok">Xác nhận</button></div>`;
+  overlay.classList.add("show");
+  const inp=document.getElementById("name"); setTimeout(()=>inp.focus(),50);
+  document.getElementById("cancel").onclick=close;
+  inp.onkeydown=e=>{if(e.key==="Enter")submit()};
+  document.getElementById("ok").onclick=submit;
+
+  async function submit(){
+    const name=inp.value.trim().replace(/\s+/g," "), msg=document.getElementById("msg"), ok=document.getElementById("ok");
+    if(name.length<2){msg.textContent="Em vui lòng nhập họ tên.";inp.focus();return}
+    ok.disabled=true; ok.textContent="Đang gửi…"; msg.textContent="";
+    try{
+      const res=await apiBook(slot,name);
+      if(res.ok){
+        setMyBooking({slot,name}); booked.set(slot,name); render(); showDone(slot,name); load(true);
+      }else if(res.code==="TAKEN"){
+        msg.textContent="Giờ này vừa có bạn khác đăng ký. Em chọn giờ khác nhé!";
+        ok.textContent="Chọn giờ khác"; ok.disabled=false; ok.onclick=()=>{close();load()};
+      }else if(res.code==="DUPLICATE"){
+        msg.textContent=res.message||"Tên này đã đăng ký một giờ khác rồi.";
+        ok.disabled=false; ok.textContent="Xác nhận";
+      }else{
+        throw new Error(res.message||"Lỗi");
+      }
+    }catch(e){
+      msg.textContent="Gửi chưa được, em thử lại sau ít phút nhé."; ok.disabled=false; ok.textContent="Xác nhận";
+    }
+  }
+}
+
+function showDone(slot,name){
+  modal.innerHTML=`<div class="done"><div class="big">✅</div>
+    <h3>Đăng ký thành công!</h3>
+    <p><b>${esc(name)}</b><br>${label(slot)}</p>
+    <p style="font-size:14px;color:var(--muted)">Em chụp màn hình lại và đến đúng giờ nhé. Địa chỉ: 65 Lý Thường Kiệt, Dương Đông, Phú Quốc.</p>
+    <div class="btns"><button class="btn primary" id="closeDone">Đóng</button></div></div>`;
+  document.getElementById("closeDone").onclick=close;
+}
+
+if(DEMO) document.getElementById("demoNote").style.display="block";
+load();
+setInterval(()=>{if(!overlay.classList.contains("show")) load(true)},30000); // tự cập nhật mỗi 30 giây
+</script>
+</body>
+</html>
